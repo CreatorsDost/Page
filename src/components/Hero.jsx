@@ -1,172 +1,108 @@
-import { motion } from "framer-motion";
-import { AiFillInstagram, AiOutlineHeart } from "react-icons/ai";
-import { FiMessageSquare, FiSend } from "react-icons/fi";
-import styles from "../style";
-import leftIcon from "../assets/edit2.png";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { FiArrowRight } from "react-icons/fi";
+import HeroVisual from "./HeroVisual";
+import { waLink } from "../constants/site";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
-    },
-  },
+const ease = [0.22, 1, 0.36, 1];
+
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } },
 };
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
+const item = {
+  hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease } },
 };
 
 const Hero = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
   return (
-    <section
-      id="home"
-      className="relative min-h-screen w-full pt-12 pb-20 overflow-hidden"
-    >
-      {/* Gradient Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+    <section id="home" ref={ref} className="relative overflow-hidden pb-16 pt-32 sm:pt-36 lg:min-h-screen">
+      {/* Background */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -left-40 top-10 h-[28rem] w-[28rem] rounded-full bg-primary/25 blur-[120px]" />
+        <div className="absolute -right-32 top-1/3 h-[32rem] w-[32rem] rounded-full bg-accent/20 blur-[140px]" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage: "radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%)",
+          }}
+        />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-16 grid md:grid-cols-2 gap-12 items-center relative z-10">
-        {/* Left Column */}
-        <motion.div
-          className="flex flex-col gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {/* Badge */}
-          <motion.div
-            className="w-fit px-4 py-2 rounded-full bg-primary/10 border border-primary/30 flex items-center gap-2"
-            variants={itemVariants}
+      <div className="container-x relative z-10 grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+        {/* Copy */}
+        <motion.div style={{ y: textY, opacity: fade }} variants={container} initial="hidden" animate="visible">
+          <motion.div variants={item} className="flex flex-wrap gap-2">
+            <span className="eyebrow">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
+              </span>
+              Creator & Media Management
+            </span>
+          </motion.div>
+
+          <motion.h1
+            variants={item}
+            className="mt-6 font-display text-[2.4rem] font-extrabold leading-[1.04] tracking-tight xs:text-5xl lg:text-[4.1rem]"
           >
-            <span className="text-primary text-sm font-medium">✨ New</span>
-            <span className="text-white/70 text-sm">AI-powered content strategy</span>
-          </motion.div>
+            Your Job Pays the Bills.
+            <br />
+            <span className="text-gradient">Your Personal Brand Builds Your Future.</span>
+          </motion.h1>
 
-        {/* Main Headline */}
-<motion.div variants={itemVariants}>
-  <h1 className="font-bold font-['Inter'] text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight tracking-tight mt-4 mb-6">
-    Your Job Pays the Bills
-    <br />
-    <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-      Your Personal Brand Builds Your Future.
-    </span>
-  </h1>
-</motion.div>
+          <motion.p variants={item} className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+            CreatorsDost helps busy professionals become recognized creators through research-driven content,
+            strategic storytelling, and end-to-end content execution.
+          </motion.p>
+          <motion.p variants={item} className="mt-3 max-w-xl text-base leading-relaxed text-white/50">
+            We also <span className="font-semibold text-secondary">manage Instagram creators</span> — connecting brands
+            with the right voices and handling every collaboration end to end.
+          </motion.p>
 
-{/* Subheading */}
-<motion.p
-  className="max-w-xl text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed tracking-normal"
-  variants={itemVariants}
->
-  <span className="block">
-    CreatorsDost helps busy professionals become recognized creators through
-    research-driven content, strategic storytelling, and end-to-end content
-    execution.
-  </span>
-
-</motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div className="flex flex-col sm:flex-row gap-4" variants={itemVariants}>
-            <motion.a
-              href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%20Creator%27s%20Stack%2C%20I%20would%20like%20to%20book%20a%20call."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-inter font-semibold transition-all"
-              whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(255, 133, 89, 0.4)" }}
-              whileTap={{ scale: 0.95 }}
-            >
+          <motion.div variants={item} className="mt-9 flex flex-col gap-3 xs:flex-row">
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-primary group">
               Book a Call
-            </motion.a>
-            <motion.a
-              href="#pricing"
-              className="px-8 py-3 rounded-lg border border-white/20 text-white font-inter font-semibold hover:bg-white/10 transition-all"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              View Pricing
-            </motion.a>
+              <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="#creators" className="btn-ghost">
+              Explore Creators
+            </a>
           </motion.div>
 
-          {/* Trust Indicators */}
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-white/10"
-            variants={itemVariants}
+            variants={item}
+            className="mt-10 grid grid-cols-3 gap-3 border-t border-white/10 pt-7 sm:gap-6"
           >
             {[
-              { icon: "👥", label: "Growing Creator Community"},
+              { icon: "👥", label: "Growing Creator Community" },
               { icon: "🎯", label: "Personalized Strategy" },
               { icon: "🤝", label: "1-on-1 Creator Support" },
-            ].map((item, idx) => (
-              <div key={idx} className="flex items-center gap-3">
-                <span className="text-2xl">{item.icon}</span>
-                <span className="text-white/80 text-sm">{item.label}</span>
+            ].map((t) => (
+              <div key={t.label} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-xl ring-1 ring-white/10">
+                  {t.icon}
+                </span>
+                <span className="text-xs leading-snug text-white/75 sm:text-sm">{t.label}</span>
               </div>
             ))}
           </motion.div>
         </motion.div>
 
-        {/* Right Column - Illustration */}
-        <motion.div
-          className="relative h-[520px] sm:h-[620px] w-full flex items-center justify-center"
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, type: "spring", stiffness: 50 }}
-        >
-          <div className="absolute top-10 left-10 h-28 w-28 rounded-full bg-primary/20 blur-2xl" />
-          <div className="absolute bottom-10 right-10 h-32 w-32 rounded-full bg-secondary/20 blur-3xl" />
-
-          <motion.img
-            src={leftIcon}
-            alt="App illustration"
-            className="relative z-10 h-[96%] w-full max-w-[720px] object-contain"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
-          />
-
-          <motion.div
-            className="absolute top-8 left-8 flex items-center gap-2 rounded-full border border-primary/20 bg-primary/15 px-3 py-2 text-sm text-white shadow-glow"
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <AiFillInstagram className="h-4 w-4 text-white" />
-            <span>1.2M</span>
-          </motion.div>
-
-          <motion.div
-            className="absolute top-24 right-8 flex h-16 w-16 items-center justify-center rounded-full bg-secondary/25 text-white shadow-glow"
-            animate={{ x: [0, 6, 0] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <AiOutlineHeart className="h-7 w-7" />
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-24 left-8 flex h-16 w-16 items-center justify-center rounded-full bg-accent/25 text-white shadow-glow"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <FiMessageSquare className="h-7 w-7" />
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-10 right-20 flex h-16 w-16 items-center justify-center rounded-full bg-primary/25 text-white shadow-glow"
-            animate={{ x: [0, -6, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <FiSend className="h-7 w-7" />
-          </motion.div>
+        {/* Visual */}
+        <motion.div style={{ y: imgY }} className="relative">
+          <HeroVisual />
         </motion.div>
       </div>
     </section>

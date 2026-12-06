@@ -1,156 +1,121 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { close, menu, logo } from "../assets";
-import { navLinks } from "../constants";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { HiMenuAlt4, HiX } from "react-icons/hi";
+import { logo } from "../assets";
+import { navLinks, waLink } from "../constants/site";
 
-const Navbar = ({ theme, toggleTheme }) => {
-  const [active, setActive] = useState("Home");
-  const [toggle, setToggle] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  const handleNavClick = (event, nav) => {
-    event.preventDefault();
-    const section = document.getElementById(nav.id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    setActive(nav.title);
-    setToggle(false);
-  };
+const Navbar = () => {
+  const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const activeOnScroll = () => {
-      const scrollPosition = window.scrollY + 140;
-      const currentSection = navLinks.find((link) => {
-        const section = document.getElementById(link.id);
-        return (
-          section &&
-          section.offsetTop <= scrollPosition &&
-          section.offsetTop + section.offsetHeight > scrollPosition
-        );
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const pos = window.scrollY + 160;
+      const current = [...navLinks, { id: "contact" }].find((l) => {
+        const el = document.getElementById(l.id);
+        return el && el.offsetTop <= pos && el.offsetTop + el.offsetHeight > pos;
       });
-      if (currentSection) {
-        setActive(currentSection.title);
-      }
+      setActive(current ? current.id : "");
     };
-
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-      activeOnScroll();
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
   return (
-    <motion.nav
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "backdrop-blur-md bg-dark/40 border-b border-white/10"
-          : "bg-transparent"
-      }`}
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+    <>
+    <motion.header
+      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6"
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-16 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <motion.div
-          className="flex items-center gap-2 cursor-pointer"
-          whileHover={{ scale: 1.05 }}
-        >
-          <img
-            src={logo}
-            alt="CreatorsDost"
-            className="w-8 h-8 rounded-lg object-cover"
-          />
-          <span className="font-inter font-bold text-lg text-white">CreatorsDost</span>
-        </motion.div>
-
-        {/* Desktop Menu */}
-        <ul className="list-none sm:flex hidden justify-center items-center gap-8 flex-1 ml-12">
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`font-inter font-medium cursor-pointer text-sm transition-colors ${
-                active === nav.title ? "text-white" : "text-white/60 hover:text-white"
-              }`}
-            >
-              <a href={`#${nav.id}`} onClick={(e) => handleNavClick(e, nav)}>{nav.title}</a>
-            </li>
-          ))}
-        </ul>
-
-        {/* Right Section */}
-        <div className="flex items-center gap-4">
-          {/* CTA Button */}
-          <motion.a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%20Creator%27s%20Stack%2C%20I%20would%20like%20to%20book%20a%20call."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:block px-6 py-2.5 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-inter font-semibold text-sm hover:shadow-lg hover:shadow-primary/50 transition-all"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-          Contact Us
-          </motion.a>
-
-       
-
-          {/* Mobile Menu Button */}
-          <motion.button
-            onClick={() => setToggle(!toggle)}
-            className="sm:hidden flex items-center justify-center"
-            whileTap={{ scale: 0.9 }}
-          >
-            <img
-              src={toggle ? close : menu}
-              alt="menu"
-              className="w-[28px] h-[28px] object-contain"
-            />
-          </motion.button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      <motion.div
-        className={`${
-          !toggle ? "hidden" : "flex"
-        } sm:hidden absolute top-full left-0 right-0 bg-dark/95 backdrop-blur-md border-b border-white/10`}
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: toggle ? 1 : 0, y: toggle ? 0 : -20 }}
+      <nav
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-6 ${
+          scrolled ? "glass bg-ink/70 shadow-card" : "border border-transparent"
+        }`}
       >
-        <ul className="list-none w-full flex flex-col p-6 gap-4">
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`font-inter font-medium cursor-pointer text-sm transition-colors ${
-                active === nav.title ? "text-white" : "text-white/60"
-              }`}
-            >
+        <a href="#home" className="flex items-center gap-2.5" aria-label="CreatorsDost home">
+          <img src={logo} alt="" className="h-7 w-auto drop-shadow-[0_4px_14px_rgba(255,122,80,0.45)] sm:h-8" />
+          <span className="font-display text-lg font-bold tracking-tight">CreatorsDost</span>
+        </a>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {navLinks.map((l) => (
+            <li key={l.id}>
               <a
-                href={`#${nav.id}`}
-                onClick={(e) => {
-                  handleNavClick(e, nav);
-                }}
+                href={`#${l.id}`}
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  active === l.id ? "text-white" : "text-white/60 hover:text-white"
+                }`}
               >
-                {nav.title}
+                {active === l.id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-white/10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                {l.title}
               </a>
             </li>
           ))}
-          <motion.a
-            href="https://wa.me/YOUR_WHATSAPP_NUMBER?text=Hello%20Creator%27s%20Stack%2C%20I%20would%20like%20to%20book%20a%20call."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-inter font-semibold text-sm text-center mt-2"
-            whileHover={{ scale: 1.02 }}
-          >
-            Book a Free Call
-          </motion.a>
         </ul>
-      </motion.div>
-    </motion.nav>
+
+        <div className="flex items-center gap-2">
+          <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">
+            Contact Us
+          </a>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.15] bg-white/5 md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <HiX className="h-5 w-5" /> : <HiMenuAlt4 className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+    </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-40 flex flex-col bg-ink/95 px-6 pb-10 pt-28 backdrop-blur-xl md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <ul className="flex flex-col gap-2">
+              {[...navLinks, { id: "contact", title: "Contact" }].map((l, i) => (
+                <motion.li
+                  key={l.id}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 * i + 0.1 }}
+                >
+                  <a
+                    href={`#${l.id}`}
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-white/10 py-4 font-display text-3xl font-semibold text-white/90"
+                  >
+                    {l.title}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn-primary mt-auto w-full">
+              Book a Free Call
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
