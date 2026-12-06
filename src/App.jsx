@@ -1,33 +1,45 @@
-import { useEffect, useState } from "react";
-import { Navbar, Hero, Business, Pricing, FeaturedReels, Testimonials, FAQ, CTA, Footer } from "./components";
+import { MotionConfig } from "framer-motion";
+import {
+  Navbar,
+  Hero,
+  Marquee,
+  Management,
+  Business,
+  Process,
+  Creators,
+  Pricing,
+  FeaturedReels,
+  Testimonials,
+  FAQ,
+  Contact,
+  Brands,
+  Footer,
+} from "./components";
+import { ScrollProgress, FloatingWhatsApp } from "./components/ui";
 
-const App = () => {
-  const [theme, setTheme] = useState("dark");
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("light", theme === "light");
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-
-  return (
-    <div className="w-full overflow-hidden bg-page">
-      {/* Fixed Navbar */}
-      <Navbar theme={theme}  />
-
-      {/* Main Content */}
-      <main className="pt-20">
+const App = () => (
+  <MotionConfig reducedMotion="user">
+    <div className="grain relative w-full overflow-x-hidden bg-ink">
+      <ScrollProgress />
+      <Navbar />
+      <main>
         <Hero />
+        <Marquee />
+        <Management />
         <Business />
+        <Process />
+        <Creators />
         <Pricing />
-        <Testimonials />
         <FeaturedReels />
+        <Testimonials />
         <FAQ />
-        <CTA />
-        <Footer />
+        <Contact />
+        <Brands />
       </main>
+      <Footer />
+      <FloatingWhatsApp />
     </div>
-  );
-};
+  </MotionConfig>
+);
 
 export default App;

@@ -1,28 +1,8 @@
 import { motion } from "framer-motion";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  hover: {
-    y: -10,
-    boxShadow: "0 20px 40px rgba(255, 133, 89, 0.25)",
-    transition: { duration: 0.3 },
-  },
-};
+import { SectionHeading, stagger, fadeUp } from "./ui";
 
 const features = [
-   {
+  {
     id: "research",
     icon: "🔎",
     title: "Research",
@@ -52,63 +32,75 @@ const features = [
     title: "Growth Consulting",
     description: "Monthly strategy sessions to improve reach and engagement.",
   },
+  {
+    id: "creator-management",
+    icon: "🤝",
+    title: "Creator Management",
+    description: "Brand deals, negotiations, contracts and campaign delivery handled for the creators we manage.",
+    featured: true,
+  },
 ];
 
-const FeatureCard = ({ icon, title, description }) => (
-  <motion.div
-    className="group relative p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all flex flex-col h-full"
-    variants={cardVariants}
-    whileHover="hover"
-  >
-    {/* Gradient border on hover */}
-    <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/0 via-secondary/0 to-accent/0 group-hover:from-primary/30 group-hover:via-secondary/30 group-hover:to-accent/30 opacity-0 group-hover:opacity-100 transition-all pointer-events-none" />
-
-    <div className="relative z-10">
-      <div className="text-3xl mb-3">{icon}</div>
-      <h3 className="font-inter font-bold text-base text-white mb-1 whitespace-nowrap">{title}</h3>
-      <p className="font-inter font-normal text-white/70 text-sm leading-relaxed">
-        {description}
-      </p>
-    </div>
-  </motion.div>
-);
+const FeatureCard = ({ icon, title, description, featured, index }) => {
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  };
+  return (
+    <motion.div
+      variants={fadeUp}
+      onMouseMove={onMove}
+      whileHover={{ y: -8 }}
+      transition={{ type: "spring", stiffness: 300, damping: 22 }}
+      className={`gradient-border group relative overflow-hidden rounded-3xl border border-white/10 p-7 ${
+        featured ? "bg-gradient-to-br from-primary/20 via-plum to-accent/20" : "bg-plum"
+      }`}
+    >
+      {/* cursor spotlight */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: "radial-gradient(320px circle at var(--x) var(--y), rgba(255,122,80,0.14), transparent 60%)" }}
+      />
+      <div className="relative">
+        <div className="flex items-start justify-between">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-3xl ring-1 ring-white/10 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+            {icon}
+          </span>
+          <span className="font-display text-sm font-semibold text-white/25">0{index + 1}</span>
+        </div>
+        <h3 className="mt-6 font-display text-xl font-bold">
+          {title}
+          {featured && (
+            <span className="ml-2 rounded-full bg-mint/[0.15] px-2 py-0.5 align-middle font-inter text-[10px] font-semibold uppercase tracking-wider text-mint">
+              New
+            </span>
+          )}
+        </h3>
+        <p className="mt-2 leading-relaxed text-white/[0.65]">{description}</p>
+      </div>
+    </motion.div>
+  );
+};
 
 const Business = () => (
-  <section id="services" className="relative py-20">
-    {/* Background gradient */}
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-    </div>
-
-    <div className="max-w-7xl mx-auto px-6 sm:px-16 relative z-10">
-      {/* Header */}
+  <section id="services" className="relative py-20 sm:py-28">
+    <div className="container-x relative">
+      <SectionHeading
+        eyebrow="Services"
+        title="Everything You Need To"
+        highlight="Grow."
+        subtitle="Our comprehensive suite of tools and services designed to help creators succeed"
+      />
       <motion.div
-        className="text-center mb-16"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <h2 className="font-inter font-bold lg:text-5xl md:text-4xl sm:text-3xl text-2xl text-white mb-4">
-          Everything You Need To{" "}
-          <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-            Grow.
-          </span>
-        </h2>
-        <p className="font-inter font-normal text-white/60 max-w-2xl mx-auto text-lg">
-          Our comprehensive suite of tools and services designed to help creators succeed
-        </p>
-      </motion.div>
-
-      {/* Features Grid */}
-      <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
-        variants={containerVariants}
+        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        variants={stagger}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ once: true, amount: 0.15 }}
       >
-        {features.map((feature) => (
-          <FeatureCard key={feature.id} {...feature} />
+        {features.map((f, i) => (
+          <FeatureCard key={f.id} {...f} index={i} />
         ))}
       </motion.div>
     </div>
