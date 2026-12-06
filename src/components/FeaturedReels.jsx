@@ -81,12 +81,18 @@ const ReelCard = ({ reel, index }) => (
     viewport={{ once: true, amount: 0.15 }}
     transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
     className="group relative block aspect-[9/14] overflow-hidden transition-colors duration-300 hover:border-primary/50 rounded-[1.75rem] border border-white/10 bg-plum shadow-card"
+    initial={{ opacity: 0, y: 60, scale: 0.94 }}
+    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    className="group relative block aspect-[9/14] overflow-hidden rounded-[1.75rem] border border-white/10 bg-plum shadow-card"
   >
     <img
       src={reel.thumbnail}
       alt={reel.title}
       loading="lazy"
       className="absolute inset-0 h-full w-full object-cover"
+      className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110"
     />
     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
 
@@ -99,6 +105,11 @@ const ReelCard = ({ reel, index }) => (
     </span>
 
     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+    <span className="absolute left-1/2 top-[42%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/[0.15] backdrop-blur-md ring-1 ring-white/30 transition-all duration-500 group-hover:scale-110 group-hover:bg-gradient-brand">
+      <FiPlay className="ml-1 h-6 w-6 fill-white" />
+    </span>
+
+    <div className="absolute inset-x-0 bottom-0 p-6">
       <div className="mb-3 flex gap-2 text-xs font-semibold">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur">
           <FiEye /> {reel.views} Views

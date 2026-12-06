@@ -189,6 +189,8 @@ const CreatorDetail = ({ c, onClose }) => {
             <div className="mt-5 grid grid-cols-3 gap-2">
               <Stat label="Followers" value={c.stats.followers || "—"} />
               <Stat label="Avg. Views" value={c.stats.avgViews || "—"} />
+              <Stat label="Followers" value={c.stats.followers} />
+              <Stat label="Avg. Views" value={c.stats.avgViews} />
               <Stat label="Engagement" value={c.stats.engagement || "—"} />
             </div>
 

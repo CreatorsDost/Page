@@ -14,6 +14,22 @@ import { creators } from "../constants/creators";
 const REELS = creators
   .filter((c) => c.heroImage && !c.isTemplate)
   .map((c) => ({ src: c.heroImage, creator: c, caption: `${c.name} · ${c.niche}` }));
+import { logo } from "../assets";
+import { creators } from "../constants/creators";
+import reel1 from "../assets/reel_1.png";
+import reel7 from "../assets/reel_7.png";
+import reel3 from "../assets/reel3.png";
+import reel5 from "../assets/reel5.png";
+import reel6 from "../assets/reel6.png";
+
+// Reels that play on the phone — same stats as the "Featured Reels" section.
+const REELS = [
+  { src: reel1, views: "3.6M", likes: "228K", caption: "How I Got 3.6M Views in 48 Hours" },
+  { src: reel7, views: "1.1M", likes: "52K", caption: "5 Editing Tricks for Instant Growth" },
+  { src: reel5, views: "777K", likes: "9.8K", caption: "The Hook That Kept Everyone Watching" },
+  { src: reel6, views: "686K", likes: "43.1K", caption: "The Caption That Triggered Shares" },
+  { src: reel3, views: "618K", likes: "8.9K", caption: "From Zero to 618K Reach Overnight" },
+];
 const REEL_MS = 3400;
 
 const TOASTS = [
@@ -90,6 +106,16 @@ const Phone = () => {
             <img src={reel.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
             <img src={reel.src} alt="" className="absolute inset-0 h-full w-full object-contain" />
           </motion.div>
+          <motion.img
+            key={reel.src}
+            src={reel.src}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.15 }}
+            animate={{ opacity: 1, scale: 1.02 }}
+            exit={{ opacity: 0 }}
+            transition={{ opacity: { duration: 0.6 }, scale: { duration: REEL_MS / 1000 + 0.6, ease: "linear" } }}
+          />
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
 
@@ -121,6 +147,7 @@ const Phone = () => {
             <AiFillHeart className="h-6 w-6 text-[#ff3b5c] drop-shadow sm:h-7 sm:w-7" />
             <AnimatePresence mode="wait">
               {reel.likes && <motion.span
+              <motion.span
                 key={reel.likes}
                 className="mt-0.5 text-[10px] font-semibold"
                 initial={{ opacity: 0, y: 6 }}
@@ -129,6 +156,7 @@ const Phone = () => {
               >
                 {reel.likes}
               </motion.span>}
+              </motion.span>
             </AnimatePresence>
             {/* floating hearts */}
             {[0, 1, 2, 3].map((n) => (
@@ -153,6 +181,10 @@ const Phone = () => {
           <div className="flex items-center gap-2">
             <img src={reel.creator.image} alt="" className="h-7 w-7 rounded-full object-cover ring-2 ring-primary/70" />
             <span className="text-[11px] font-semibold sm:text-xs">{reel.creator.handle.replace("@", "")}</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#120c16] ring-2 ring-primary/70">
+              <img src={logo} alt="" className="h-3.5 w-auto" />
+            </span>
+            <span className="text-[11px] font-semibold sm:text-xs">creatorsdost</span>
             <span className="rounded-md border border-white/60 px-1.5 py-0.5 text-[9px] font-semibold sm:text-[10px]">Follow</span>
           </div>
           <AnimatePresence mode="wait">
@@ -169,6 +201,7 @@ const Phone = () => {
           </AnimatePresence>
           <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold backdrop-blur">
             <FiPlay className="h-2.5 w-2.5 fill-white" /> {reel.creator.stats.followers} followers
+            <FiPlay className="h-2.5 w-2.5 fill-white" /> {reel.views} views
           </span>
         </div>
 

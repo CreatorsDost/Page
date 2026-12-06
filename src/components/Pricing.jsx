@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiCheck, FiChevronDown } from "react-icons/fi";
+import { motion } from "framer-motion";
+import { FiCheck } from "react-icons/fi";
 import { SectionHeading } from "./ui";
 import { waLink } from "../constants/site";
 
@@ -89,6 +91,9 @@ const PricingCard = ({ tier, index }) => {
   const [expanded, setExpanded] = useState(false);
   const shown = features.slice(0, VISIBLE_FEATURES);
   const extra = features.slice(VISIBLE_FEATURES);
+
+const PricingCard = ({ tier, index }) => {
+  const { name, monthlyPrice, originalPrice, ctaText, isPopular, features, bestFor } = tier;
   return (
     <motion.div
       initial={{ opacity: 0, y: 60, rotateX: 12 }}
@@ -97,6 +102,9 @@ const PricingCard = ({ tier, index }) => {
       transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
       style={{ transformPerspective: 1200 }}
       className={`relative flex h-full flex-col rounded-[2rem] p-6 transition-transform duration-300 sm:p-8 md:hover:-translate-y-2 ${
+      whileHover={{ y: -10 }}
+      style={{ transformPerspective: 1200 }}
+      className={`relative flex h-full flex-col rounded-[2rem] p-7 sm:p-8 ${
         isPopular
           ? "bg-gradient-to-b from-primary/25 via-plum to-plum shadow-glow-lg ring-2 ring-primary/60 lg:-my-4 lg:py-12"
           : "gradient-border border border-white/10 bg-plum"
@@ -115,6 +123,7 @@ const PricingCard = ({ tier, index }) => {
         <span className="text-sm text-white/40 line-through">{originalPrice}</span>
         <div className="flex items-baseline gap-2">
           <span className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{monthlyPrice}</span>
+          <span className="font-display text-5xl font-extrabold tracking-tight">{monthlyPrice}</span>
           <span className="text-white/50">/month</span>
         </div>
       </div>
@@ -161,6 +170,19 @@ const PricingCard = ({ tier, index }) => {
           <FiChevronDown className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
         </button>
       )}
+        {features.map((f) => (
+          <li key={f} className="flex items-start gap-3 text-sm text-white/75">
+            <span
+              className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                isPopular ? "bg-primary text-white" : "bg-mint/[0.15] text-mint"
+              }`}
+            >
+              <FiCheck className="h-3 w-3" />
+            </span>
+            {f}
+          </li>
+        ))}
+      </ul>
     </motion.div>
   );
 };
@@ -176,6 +198,7 @@ const Pricing = () => (
         subtitle="Choose the perfect plan for your growth stage and scale with confidence."
       />
       <div className="grid items-start gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
+      <div className="grid items-stretch gap-6 md:grid-cols-3 lg:gap-8">
         {pricingTiers.map((t, i) => (
           <PricingCard key={t.name} tier={t} index={i} />
         ))}

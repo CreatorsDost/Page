@@ -58,6 +58,7 @@ const Card = ({ t }) => (
           {t.name}
           {followersFor(t) && ` (${followersFor(t)} Followers)`}
         </p>
+        <p className="text-sm font-semibold">{t.name}</p>
         <p className="text-xs text-white/50">{t.role}</p>
       </div>
     </figcaption>
