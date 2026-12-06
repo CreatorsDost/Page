@@ -9,6 +9,11 @@ import {
 } from "framer-motion";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { FiBookmark, FiMessageCircle, FiSend, FiPlay, FiTrendingUp } from "react-icons/fi";
+import { creators } from "../constants/creators";
+// The phone cycles through the roster — one photo per creator.
+const REELS = creators
+  .filter((c) => c.heroImage && !c.isTemplate)
+  .map((c) => ({ src: c.heroImage, creator: c, caption: `${c.name} · ${c.niche}` }));
 import { logo } from "../assets";
 import { creators } from "../constants/creators";
 import reel1 from "../assets/reel_1.png";
@@ -88,6 +93,19 @@ const Phone = () => {
       <div className="relative aspect-[9/19.5] w-full overflow-hidden rounded-[2.1rem] bg-black sm:rounded-[2.45rem]">
         {/* reel */}
         <AnimatePresence initial={false}>
+          {/* Reel screenshots are wider than the phone screen, so show the whole
+              image (no crop/zoom) over a blurred copy that fills the edges. */}
+          <motion.div
+            key={reel.src}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <img src={reel.src} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            <img src={reel.src} alt="" className="absolute inset-0 h-full w-full object-contain" />
+          </motion.div>
           <motion.img
             key={reel.src}
             src={reel.src}
@@ -128,6 +146,7 @@ const Phone = () => {
           <div className="relative flex flex-col items-center">
             <AiFillHeart className="h-6 w-6 text-[#ff3b5c] drop-shadow sm:h-7 sm:w-7" />
             <AnimatePresence mode="wait">
+              {reel.likes && <motion.span
               <motion.span
                 key={reel.likes}
                 className="mt-0.5 text-[10px] font-semibold"
@@ -136,6 +155,7 @@ const Phone = () => {
                 exit={{ opacity: 0, y: -6 }}
               >
                 {reel.likes}
+              </motion.span>}
               </motion.span>
             </AnimatePresence>
             {/* floating hearts */}
@@ -159,6 +179,8 @@ const Phone = () => {
         {/* caption */}
         <div className="absolute inset-x-3 bottom-4 text-white sm:bottom-5">
           <div className="flex items-center gap-2">
+            <img src={reel.creator.image} alt="" className="h-7 w-7 rounded-full object-cover ring-2 ring-primary/70" />
+            <span className="text-[11px] font-semibold sm:text-xs">{reel.creator.handle.replace("@", "")}</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#120c16] ring-2 ring-primary/70">
               <img src={logo} alt="" className="h-3.5 w-auto" />
             </span>
@@ -178,6 +200,7 @@ const Phone = () => {
             </motion.p>
           </AnimatePresence>
           <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold backdrop-blur">
+            <FiPlay className="h-2.5 w-2.5 fill-white" /> {reel.creator.stats.followers} followers
             <FiPlay className="h-2.5 w-2.5 fill-white" /> {reel.views} views
           </span>
         </div>

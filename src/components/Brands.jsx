@@ -11,6 +11,8 @@ import { SectionHeading } from "./ui";
 
 const NAME_OVERRIDES = {
   hp: "HP",
+  apple: "Apple",
+  swiggy: "Swiggy",
   niat: "NIAT — NxtWave Institute of Advanced Technologies",
   nxtwave: "NxtWave",
   disha: "Disha Publication",

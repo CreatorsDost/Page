@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiCheck, FiChevronDown } from "react-icons/fi";
 import { motion } from "framer-motion";
 import { FiCheck } from "react-icons/fi";
 import { SectionHeading } from "./ui";
@@ -67,6 +70,28 @@ const pricingTiers = [
   },
 ];
 
+// Features shown before the "See all" toggle on each plan card.
+const VISIBLE_FEATURES = 5;
+
+const Feature = ({ f, isPopular }) => (
+  <li className="flex items-start gap-3 text-sm text-white/75">
+    <span
+      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+        isPopular ? "bg-primary text-white" : "bg-mint/[0.15] text-mint"
+      }`}
+    >
+      <FiCheck className="h-3 w-3" />
+    </span>
+    {f}
+  </li>
+);
+
+const PricingCard = ({ tier, index }) => {
+  const { name, monthlyPrice, originalPrice, ctaText, isPopular, features, bestFor } = tier;
+  const [expanded, setExpanded] = useState(false);
+  const shown = features.slice(0, VISIBLE_FEATURES);
+  const extra = features.slice(VISIBLE_FEATURES);
+
 const PricingCard = ({ tier, index }) => {
   const { name, monthlyPrice, originalPrice, ctaText, isPopular, features, bestFor } = tier;
   return (
@@ -75,6 +100,8 @@ const PricingCard = ({ tier, index }) => {
       whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.9, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformPerspective: 1200 }}
+      className={`relative flex h-full flex-col rounded-[2rem] p-6 transition-transform duration-300 sm:p-8 md:hover:-translate-y-2 ${
       whileHover={{ y: -10 }}
       style={{ transformPerspective: 1200 }}
       className={`relative flex h-full flex-col rounded-[2rem] p-7 sm:p-8 ${
@@ -95,6 +122,7 @@ const PricingCard = ({ tier, index }) => {
       <div className="mt-6">
         <span className="text-sm text-white/40 line-through">{originalPrice}</span>
         <div className="flex items-baseline gap-2">
+          <span className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{monthlyPrice}</span>
           <span className="font-display text-5xl font-extrabold tracking-tight">{monthlyPrice}</span>
           <span className="text-white/50">/month</span>
         </div>
@@ -111,6 +139,37 @@ const PricingCard = ({ tier, index }) => {
 
       <p className="mb-4 mt-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/[0.45]">Includes</p>
       <ul className="space-y-3">
+        {shown.map((f) => (
+          <Feature key={f} f={f} isPopular={isPopular} />
+        ))}
+      </ul>
+      <AnimatePresence initial={false}>
+        {expanded && (
+          <motion.ul
+            className="space-y-3 overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <li aria-hidden="true" className="h-0" />
+            {extra.map((f) => (
+              <Feature key={f} f={f} isPopular={isPopular} />
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+      {extra.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className="mt-5 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-secondary hover:text-white"
+        >
+          {expanded ? "Show less" : `See all ${features.length} features`}
+          <FiChevronDown className={`transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
+        </button>
+      )}
         {features.map((f) => (
           <li key={f} className="flex items-start gap-3 text-sm text-white/75">
             <span
@@ -138,6 +197,7 @@ const Pricing = () => (
         highlight="Pricing."
         subtitle="Choose the perfect plan for your growth stage and scale with confidence."
       />
+      <div className="grid items-start gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
       <div className="grid items-stretch gap-6 md:grid-cols-3 lg:gap-8">
         {pricingTiers.map((t, i) => (
           <PricingCard key={t.name} tier={t} index={i} />
