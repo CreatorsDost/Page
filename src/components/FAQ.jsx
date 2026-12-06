@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronDown } from "react-icons/fi";
-import { FiPlus } from "react-icons/fi";
-
 import { SectionHeading } from "./ui";
 
 const faqs = [
@@ -63,24 +61,17 @@ const Item = ({ faq, open, onToggle, index }) => (
     <button
       onClick={onToggle}
       aria-expanded={open}
-
       className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left sm:px-6 sm:py-5"
     >
       <span className="font-display text-base font-semibold sm:text-lg">{faq.question}</span>
       <motion.span
         animate={{ rotate: open ? 180 : 0 }}
-      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
-    >
-      <span className="font-display text-lg font-semibold">{faq.question}</span>
-      <motion.span
-        animate={{ rotate: open ? 45 : 0 }}
         transition={{ duration: 0.3 }}
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
           open ? "bg-gradient-brand" : "bg-white/5 ring-1 ring-white/10"
         }`}
       >
         <FiChevronDown />
-        <FiPlus />
       </motion.span>
     </button>
     <AnimatePresence initial={false}>
@@ -92,7 +83,6 @@ const Item = ({ faq, open, onToggle, index }) => (
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="px-4 pb-5 text-sm leading-relaxed text-white/70 sm:px-6 sm:pb-6 sm:text-base">{faq.answer}</p>
-          <p className="px-6 pb-6 leading-relaxed text-white/70">{faq.answer}</p>
         </motion.div>
       )}
     </AnimatePresence>

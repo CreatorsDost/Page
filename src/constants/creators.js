@@ -80,8 +80,6 @@ export const creators = [
     heroImage: manishHero, // shown on the hero phone; leave out to skip
     instagramUrl: "https://www.instagram.com/manishgupta_motivation",
     stats: { followers: "15.4K", avgViews: "15K–20K" }, // followers from Instagram, Dec 2026
-    instagramUrl: "https://www.instagram.com/manishgupta_motivation",
-    stats: { followers: "15.4K", avgViews: "15K–20K" }, // followers from Instagram, Dec 2026 — add avg. views
     packages: [
       { name: "Explainer Reel", price: "₹ —", detail: "App, course or product walkthrough for students" },
       { name: "Motivation Reel Mention", price: "₹ —", detail: "Brand woven into a NEET/JEE motivation reel" },
@@ -145,4 +143,3 @@ export const findCreatorByInstagram = (url) => {
   const key = normalizeInstagramUrl(url);
   return creators.find((c) => c.instagramUrl && normalizeInstagramUrl(c.instagramUrl) === key);
 };
-];
